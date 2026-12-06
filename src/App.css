@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@import "tailwind-animations";
+
+@theme {
+  --color-guinda: #790026;
+  --color-guinda-50: #fff8f7;
+  --color-guinda-200: #e0bec1;
+}
