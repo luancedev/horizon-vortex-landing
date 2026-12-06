@@ -1,6 +1,5 @@
-import { useState } from "react";
 import type { MouseEvent } from "react";
-import { ContactForm } from "./ContactForm";
+import { ContactForm } from "./ContactForm"; // ajusta la ruta a donde tengas ContactForm.tsx
 
 type ContactModalProps = {
   open: boolean;
@@ -9,11 +8,6 @@ type ContactModalProps = {
 
 export function ContactModal({ open, onClose }: ContactModalProps) {
   if (!open) return null;
-  return <ContactDialog onClose={onClose} />;
-}
-
-function ContactDialog({ onClose }: { onClose: () => void }) {
-  const [sent, setSent] = useState(false);
 
   // Clic fuera del contenido (sobre el backdrop) cierra el modal.
   function handleBackdropClick(event: MouseEvent<HTMLDialogElement>) {
@@ -31,13 +25,24 @@ function ContactDialog({ onClose }: { onClose: () => void }) {
       aria-labelledby="contact-modal-title"
       className="m-auto w-[calc(100%-2rem)] max-w-2xl max-h-[90vh] overflow-y-auto rounded-xl border border-guinda-200 bg-white p-0 backdrop:bg-black/50 backdrop:backdrop-blur-sm"
     >
-      <div className="p-6 sm:p-8 text-center">
-        <div className="flex items-center justify-end gap-4 mb-6">
+      <div className="p-6 sm:p-8">
+        <div className="flex items-start justify-between gap-4 mb-6">
+          <div>
+            <span className="block mb-2 text-sm uppercase text-neutral-700">
+              Contacto
+            </span>
+            <h2
+              id="contact-modal-title"
+              className="text-2xl font-medium sm:text-3xl"
+            >
+              Registra tu proyecto y pruébalo en vivo
+            </h2>
+          </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Cerrar"
-            className="p-2 rounded-md text-neutral-600 hover:bg-guinda-50 cursor-pointer"
+            className="p-2 rounded-md text-neutral-600 hover:bg-guinda-50"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -58,25 +63,7 @@ function ContactDialog({ onClose }: { onClose: () => void }) {
           </button>
         </div>
 
-        <h2
-          id="contact-modal-title"
-          className="text-2xl font-medium sm:text-3xl"
-        >
-          ¡Recibimos tu proyecto!
-        </h2>
-
-        <div className="py-6 text-center">
-          <p className="text-neutral-600">
-            Nuestro equipo te responderá en menos de 24 horas hábiles.
-          </p>
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-6 py-3 mt-6 text-white rounded-lg bg-guinda hover:bg-white hover:text-guinda cursor-pointer outline outline-transparent hover:outline-guinda"
-          >
-            Cerrar
-          </button>
-        </div>
+        <ContactForm onSubmitted={onClose} />
       </div>
     </dialog>
   );
