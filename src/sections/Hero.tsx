@@ -51,14 +51,14 @@ export function Hero() {
         <span>Ir al formulario de vinculación</span>
       </button>
 
-      <div className="w-full max-w-4xl mt-5 overflow-hidden bg-white border rounded-md border-guinda-200">
+      {/* <div className="w-full max-w-4xl mt-5 overflow-hidden bg-white border rounded-md border-guinda-200">
         <img
-          src="public/Hero.jpg"
+          src="./"
           alt="Composición arquitectónica de interfaces web conectadas a CRM y hojas de cálculo de Horizon Vertex"
           className="object-cover w-full h-64 md:h-80"
           data-stitch-original-src="05dd9ec4f0484e48===../../images/hero_web_studio.jpg"
         />
-      </div>
+      </div> */}
     </header>
   );
 }
