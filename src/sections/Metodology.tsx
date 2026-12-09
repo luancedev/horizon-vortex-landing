@@ -42,7 +42,7 @@ export function Metodology() {
           {steps.map((s, i) => (
             <div
               key={s.t}
-              className="relative border rounded-2xl border-ink-foreground/10 bg-ink-foreground/3 p-7"
+              className="relative border rounded-2xl border-ink-foreground/10 bg-ink-foreground/3 p-7 transition-all hover:shadow-2xl hover:shadow-accent/50 step-card"
             >
               <div className="flex items-center justify-between">
                 <span className="grid text-lg italic border rounded-full size-10 place-items-center border-accent/40 font-display text-accent">
