@@ -62,7 +62,8 @@ export function Hero() {
             {/* Actions */}
             <div className="flex flex-wrap gap-4 mt-10 animate-zoom-in">
               <a
-                href="#contacto"
+                href="#diagnostico"
+                
                 className="inline-flex items-center gap-2 px-6 py-3 transition-colors rounded-full bg-accent text-accent-foreground outline outline-transparent hover:bg-transparent hover:outline-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
               >
                 <FontAwesomeIcon icon={faEnvelope} />
