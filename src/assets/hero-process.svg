@@ -1,0 +1,158 @@
+<svg
+              viewBox="0 0 480 440"
+              className="w-full h-auto max-w-lg hero-svg"
+              focusable="false"
+              aria-hidden="true"
+            >
+              {/* Decorative shapes */}
+              <g className="hv-shapes">
+                <path
+                  fill="#3D55A0"
+                  opacity=".20"
+                  transform="translate(250 10) scale(.48)"
+                  d="M0,66 C0,30 30,0 67,0 L143,0 L143,76 C143,120 180,156 227,156 L247,156 C285,156 309,180 309,216 L309,319 L232,319 C200,319 172,295 165,251 C158,210 125,184 82,184 L0,184 Z"
+                />
+                <path
+                  fill="#FFCB84"
+                  opacity=".65"
+                  transform="translate(250 10) scale(.48)"
+                  d="M319,0 L392,0 C430,0 459,28 459,66 L459,180 L390,180 C350,180 319,150 319,110 Z"
+                />
+                <path
+                  fill="#FFCB84"
+                  opacity=".45"
+                  transform="translate(10 250) scale(.4)"
+                  d="M459,291 L459,388 C459,424 430,453 392,453 L319,453 L319,358 C319,320 350,291 388,291 Z"
+                />
+              </g>
+
+              {/* Connection line */}
+              <path
+                className="flow-line"
+                d="M120 112 C 200 112, 200 220, 260 220 S 330 330, 380 330"
+                fill="none"
+                stroke="#FFCB84"
+                strokeWidth="2.5"
+                strokeDasharray="6 7"
+                opacity=".9"
+              />
+
+              {/* Process node */}
+              <g className="node" transform="translate(40 70)">
+                <rect
+                  width="170"
+                  height="84"
+                  rx="16"
+                  fill="#FFFFFF"
+                  stroke="#C7DAD3"
+                  strokeWidth="1.5"
+                />
+                <rect
+                  x="18"
+                  y="20"
+                  width="44"
+                  height="44"
+                  rx="12"
+                  fill="#063F3F"
+                />
+                <path
+                  d="M30 34h20M30 42h14M30 50h20"
+                  stroke="#FFFFFF"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                />
+                <text x="76" y="40" className="node-t">
+                  Proceso
+                </text>
+                <text x="76" y="60" className="node-s">
+                  ordenado
+                </text>
+              </g>
+
+              {/* System node */}
+              <g className="node" transform="translate(170 180)">
+                <rect
+                  width="170"
+                  height="84"
+                  rx="16"
+                  fill="#FFFFFF"
+                  stroke="#C7DAD3"
+                  strokeWidth="1.5"
+                />
+                <rect
+                  x="18"
+                  y="20"
+                  width="44"
+                  height="44"
+                  rx="12"
+                  fill="#3D55A0"
+                />
+                <circle
+                  cx="32"
+                  cy="42"
+                  r="5"
+                  fill="none"
+                  stroke="#FFFFFF"
+                  strokeWidth="2.4"
+                />
+                <circle
+                  cx="48"
+                  cy="34"
+                  r="5"
+                  fill="none"
+                  stroke="#FFFFFF"
+                  strokeWidth="2.4"
+                />
+                <circle
+                  cx="48"
+                  cy="50"
+                  r="5"
+                  fill="none"
+                  stroke="#FFFFFF"
+                  strokeWidth="2.4"
+                />
+                <path
+                  d="M36.5 40l7-4M36.5 44l7 4"
+                  stroke="#FFFFFF"
+                  strokeWidth="2.2"
+                />
+                <text x="76" y="40" className="node-t">
+                  Sistema
+                </text>
+                <text x="76" y="60" className="node-s">
+                  conectado
+                </text>
+              </g>
+
+              {/* Indicator node */}
+              <g className="node" transform="translate(270 292)">
+                <rect
+                  width="170"
+                  height="84"
+                  rx="16"
+                  fill="#FFFFFF"
+                  stroke="#E8C99C"
+                  strokeWidth="1.5"
+                />
+                <rect
+                  x="18"
+                  y="20"
+                  width="44"
+                  height="44"
+                  rx="12"
+                  fill="#FFCB84"
+                />
+                <path
+                  d="M29 54V44M37 54V36M45 54V40M53 54V30"
+                  stroke="#063F3F"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                />
+                <text x="76" y="40" className="node-t">
+                  Indicador
+                </text>
+                <text x="76" y="60" className="node-s">
+                  para decidir
+                </text>
+              </g>
+            </svg>
