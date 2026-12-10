@@ -2,7 +2,35 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { SectionHead } from "./components/SectionHead";
 import { services } from "./mocks/services";
 
+import { motion, useReducedMotion, type Variants } from "motion/react";
+
 export function Services() {
+  const shouldReduceMotion = useReducedMotion();
+
+  const containerVariants: Variants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: shouldReduceMotion ? 0 : 0.15,
+      },
+    },
+  };
+
+  const serviceVariants: Variants = {
+    hidden: {
+      opacity: shouldReduceMotion ? 1 : 0,
+      y: shouldReduceMotion ? 0 : 30,
+    },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.6,
+        ease: "easeOut",
+      },
+    },
+  };
+
   return (
     <section
       id="servicios"
@@ -11,13 +39,20 @@ export function Services() {
       <div className="max-w-6xl px-6 mx-auto">
         <SectionHead
           k="Servicios"
-          title="Una sola firma para negocio y tecnología."
+          title={["Una sola firma para negocio y tecnología."]}
           sub="Tres líneas de consultoría, un mismo objetivo: que su empresa funcione mejor."
         />
 
-        <ul className="mt-12 border-t border-muted-foreground/20">
+        <motion.ul
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ amount: 0.1, once: true }}
+          className="mt-12 border-t border-muted-foreground/20"
+        >
           {services.map(({ letter, icon, title, audience, items }) => (
-            <li
+            <motion.li
+              variants={serviceVariants}
               key={title}
               className="relative transition-colors border-b group border-muted-foreground/20 hover:bg-background/60 focus-within:bg-background/60"
             >
@@ -95,9 +130,9 @@ export function Services() {
                   </a>
                 </div>
               </div>
-            </li>
+            </motion.li>
           ))}
-        </ul>
+        </motion.ul>
       </div>
     </section>
   );

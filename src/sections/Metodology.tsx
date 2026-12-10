@@ -1,3 +1,5 @@
+import { motion, type Variants, useReducedMotion } from "motion/react";
+
 const steps = [
   {
     t: "Diagnóstico",
@@ -22,6 +24,31 @@ const steps = [
 ];
 
 export function Metodology() {
+  const shouldReduceMotion = useReducedMotion();
+
+  const containerVariants: Variants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: shouldReduceMotion ? 0 : 0.18,
+      },
+    },
+  };
+
+  const stepVariants: Variants = {
+    hidden: {
+      opacity: shouldReduceMotion ? 1 : 0,
+      y: shouldReduceMotion ? 0 : 25,
+    },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: shouldReduceMotion ? 0 : 0.6,
+        ease: "easeOut",
+      },
+    },
+  };
   return (
     <section
       id="metodologia"
@@ -38,9 +65,16 @@ export function Metodology() {
           </span>
         </h2>
 
-        <div className="grid gap-6 mt-16 md:grid-cols-4">
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          className="grid gap-6 mt-16 md:grid-cols-4"
+        >
           {steps.map((s, i) => (
-            <div
+            <motion.div
+              variants={stepVariants}
               key={s.t}
               className="relative border rounded-2xl border-ink-foreground/10 bg-ink-foreground/3 p-7 transition-all hover:shadow-2xl hover:shadow-accent/50 step-card"
             >
@@ -54,9 +88,9 @@ export function Metodology() {
               <p className="mt-2 text-sm leading-relaxed text-ink-muted">
                 {s.d}
               </p>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

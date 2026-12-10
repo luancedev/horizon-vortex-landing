@@ -1,6 +1,8 @@
 import { SectionHead } from "./components/SectionHead";
 import { useState } from "react";
 
+import { motion, useReducedMotion } from "motion/react";
+
 const faqs = [
   [
     "¿Cuánto cuesta el diagnóstico?",
@@ -30,6 +32,7 @@ const faqs = [
 
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0); // 0 = primero abierto; null = todos cerrados
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <section
@@ -39,7 +42,7 @@ export function Faq() {
       <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[1fr_1.5fr]">
         <SectionHead
           k="Preguntas frecuentes"
-          title="Resolvemos tus dudas."
+          title={["Resolvemos tus dudas."]}
           sub="¿No encuentras tu respuesta? Escríbenos en el formulario."
         />
         <div className="w-full">
@@ -69,20 +72,25 @@ export function Faq() {
                     </button>
                   </h3>
 
-                  <div
+                  <motion.div
                     id={`faq-panel-${i}`}
                     role="region"
                     aria-labelledby={`faq-btn-${i}`}
-                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${
-                      isOpen
-                        ? "grid-rows-[1fr] opacity-100"
-                        : "grid-rows-[0fr] opacity-0"
-                    }`}
+                    initial={false}
+                    animate={{
+                      height: isOpen ? "auto" : 0,
+                      opacity: isOpen ? 1 : 0,
+                    }}
+                    transition={{
+                      duration: shouldReduceMotion ? 0 : 0.3,
+                      ease: "easeOut",
+                    }}
+                    className="overflow-hidden"
                   >
                     <div className="overflow-hidden">
                       <p className="pb-5 text-neutral-500">{a}</p>
                     </div>
-                  </div>
+                  </motion.div>
                 </div>
               );
             })}

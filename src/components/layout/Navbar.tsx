@@ -1,5 +1,7 @@
-import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
+import { faBars, faEnvelope, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 const sections = [
   { name: "Servicios", href: "#servicios" },
@@ -9,6 +11,25 @@ const sections = [
 ];
 
 export function NavBar() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isMenuOpen]);
+
   return (
     <nav className="fixed inset-x-0 top-0 z-50 border-b border-ink-foreground/10 bg-ink/80 backdrop-blur-md">
       <div className="flex items-center justify-between h-16 max-w-6xl px-6 mx-auto">
@@ -34,6 +55,21 @@ export function NavBar() {
           </svg>
         </a>
 
+        <button
+          type="button"
+          aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-menu"
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          className="md:hidden text-ink-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        >
+          {isMenuOpen ? (
+            <FontAwesomeIcon icon={faXmark} />
+          ) : (
+            <FontAwesomeIcon icon={faBars} />
+          )}
+        </button>
+
         <nav className="items-center hidden gap-8 md:flex">
           {sections.map((s) => (
             <a
@@ -48,12 +84,57 @@ export function NavBar() {
 
         <a
           href="#diagnostico"
-          className="items-center gap-2 px-4 py-2 text-sm font-semibold transition rounded-full bg-accent text-accent-foreground hover:opacity-90  sm:hidden lg:flex"
+          className="hidden lg:flex items-center gap-2 px-4 py-2 text-sm font-semibold transition rounded-full bg-accent text-accent-foreground hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
           <FontAwesomeIcon icon={faEnvelope} />
           <span>Solicitar Diagnostico</span>
         </a>
       </div>
+
+      <AnimatePresence>
+        {isMenuOpen && (
+          <motion.div
+            key="mobile-menu"
+            id="mobile-menu"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{
+              duration: shouldReduceMotion ? 0 : 0.3,
+              ease: "easeOut",
+            }}
+            className="overflow-hidden border-t border-ink-foreground/10 bg-ink md:hidden"
+          >
+            <div className="flex flex-col gap-5 px-6 py-6">
+              {sections.map((s) => (
+                <a
+                  href={s.href}
+                  key={s.href}
+                  onClick={(event) => {
+                    event.preventDefault();
+
+                    setIsMenuOpen(false);
+                    window.history.pushState(null, "", s.href);
+
+                    window.setTimeout(
+                      () => {
+                        document.querySelector(s.href)?.scrollIntoView({
+                          behavior: shouldReduceMotion ? "instant" : "smooth",
+                          block: "start",
+                        });
+                      },
+                      shouldReduceMotion ? 0 : 150,
+                    );
+                  }}
+                  className="text-sm text-ink-muted hover:text-ink-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                >
+                  {s.name}
+                </a>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 }

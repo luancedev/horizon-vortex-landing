@@ -48,7 +48,9 @@ export function About() {
       <div className="max-w-3xl min-w-0 lg:flex-1 ">
         <SectionHead
           k="Problemas que resolvemos"
-          title=" Problemas que resolvemos Lo que frena a tu empresa, lo convertimos en ventaja."
+          title={[
+            "Problemas que resolvemos Lo que frena a tu empresa, lo convertimos en ventaja.",
+          ]}
           sub="Si te identificas con alguno de estos retos, podemos ayudarte."
         />
       </div>

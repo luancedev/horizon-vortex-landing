@@ -1,22 +1,43 @@
+import { motion, useReducedMotion, type Variants } from "motion/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faEnvelope,
   faLocationDot,
   faPhone,
-  faArrowUpRightFromSquare,
+  faArrowUp,
 } from "@fortawesome/free-solid-svg-icons";
-import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
+import { faWhatsapp, faLinkedin } from "@fortawesome/free-brands-svg-icons";
+
+const container: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.1 } },
+};
+
+const item: Variants = {
+  hidden: { opacity: 0, y: 16 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+};
+
+const linkClass =
+  "group flex items-center gap-3 transition-colors hover:text-accent focus-visible:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 rounded-sm";
 
 export function Footer() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <footer className="bg-ink text-ink-foreground">
-      <div className="px-6 py-16 mx-auto max-w-7xl lg:px-10">
+      <motion.div
+        className="px-6 py-16 mx-auto max-w-7xl lg:px-10"
+        variants={reduceMotion ? undefined : container}
+        initial={reduceMotion ? false : "hidden"}
+        whileInView="show"
+        viewport={{ once: true, margin: "-80px" }}
+      >
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr] lg:gap-16">
-          {/* Marca */}
-          <div>
+          <motion.div variants={reduceMotion ? undefined : item}>
             <a href="#top" aria-label="Horizon Vertex - Inicio">
-              {/* Conserva aquí tu SVG original */}
               <svg
+                role="img"
                 xmlns="http://www.w3.org/2000/svg"
                 aria-label="Horizon Vertex — Consultoría tecnológica"
                 viewBox="0 0 623.3 120"
@@ -41,111 +62,133 @@ export function Footer() {
               Consultoría empresarial y tecnológica para pequeñas y medianas
               empresas en México.
             </p>
-          </div>
+
+            <a
+              href="https://www.linkedin.com/company/tu-empresa"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn de Horizon Vertex (abre en otra pestaña)"
+              className="inline-flex mt-6 text-neutral-400 transition-colors hover:text-accent"
+            >
+              <FontAwesomeIcon
+                icon={faLinkedin}
+                className="w-5 h-5"
+                aria-hidden="true"
+              />
+            </a>
+          </motion.div>
 
           {/* Contacto */}
-          <div>
-            <h2 className="mb-6 text-sm font-bold tracking-wider uppercase text-accent">
+          <motion.div variants={reduceMotion ? undefined : item}>
+            <h3 className="mb-6 text-sm font-bold tracking-wider uppercase text-accent">
               Contacto
-            </h2>
+            </h3>
 
-            <div className="flex flex-col gap-5 text-sm text-neutral-300">
-              <a
-                href="tel:+529841173386"
-                className="flex items-center gap-3 transition-colors hover:text-accent"
-              >
-                <FontAwesomeIcon icon={faPhone} className="w-4 text-accent" />
-                <span>984 117 3386</span>
-              </a>
-
-              <a
-                href="https://wa.me/529841173386"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 transition-colors hover:text-accent"
-              >
-                <FontAwesomeIcon
-                  icon={faWhatsapp}
-                  className="w-4 text-accent"
-                />
-                <span>WhatsApp</span>
-              </a>
-
-              <a
-                href="mailto:horizoverninfo@gmail.com"
-                className="flex items-center gap-3 transition-colors hover:text-accent"
-              >
-                <FontAwesomeIcon
-                  icon={faEnvelope}
-                  className="w-4 text-accent"
-                />
-                <span>horizoverninfo@gmail.com</span>
-              </a>
-
-              <div className="flex items-start gap-3 text-neutral-400">
+            <ul className="flex flex-col gap-5 text-sm text-neutral-300">
+              <li>
+                <a href="tel:+529841173386" className={linkClass}>
+                  <FontAwesomeIcon
+                    icon={faPhone}
+                    className="w-4 text-accent"
+                    aria-hidden="true"
+                  />
+                  <span>984 117 3386</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://wa.me/529841173386"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
+                  <FontAwesomeIcon
+                    icon={faWhatsapp}
+                    className="w-4 text-accent"
+                    aria-hidden="true"
+                  />
+                  <span>WhatsApp</span>
+                  <span className="sr-only">(abre en otra pestaña)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="mailto:horizonvertexinfo@gmail.com"
+                  className={linkClass}
+                >
+                  <FontAwesomeIcon
+                    icon={faEnvelope}
+                    className="w-4 text-accent"
+                    aria-hidden="true"
+                  />
+                  <span>horizonvertexinfo@gmail.com</span>
+                </a>
+              </li>
+              <li className="flex items-start gap-3 text-neutral-400">
                 <FontAwesomeIcon
                   icon={faLocationDot}
                   className="w-4 mt-1 text-accent"
+                  aria-hidden="true"
                 />
                 <span>Playa del Carmen, Quintana Roo, México</span>
-              </div>
-            </div>
-          </div>
+              </li>
+            </ul>
+          </motion.div>
 
           {/* Información */}
-          <div>
-            <h2 className="mb-6 text-sm font-bold tracking-wider uppercase text-accent">
+          <motion.div variants={reduceMotion ? undefined : item}>
+            <h3 className="mb-6 text-sm font-bold tracking-wider uppercase text-accent">
               Información
-            </h2>
+            </h3>
 
-            <nav className="flex flex-col gap-4 text-sm text-neutral-300">
-              <a
-                href="#servicios"
-                className="flex items-center gap-2 transition-colors hover:text-accent"
-              >
-                Servicios
-              </a>
-
-              <a
-                href="#metodologia"
-                className="transition-colors hover:text-accent"
-              >
-                Metodología
-              </a>
-
-              <a
-                href="#preguntasfrec"
-                className="transition-colors hover:text-accent"
-              >
-                Preguntas frecuentes
-              </a>
-
-              <a
-                href="/aviso-de-privacidad"
-                className="transition-colors hover:text-accent"
-              >
-                Aviso de privacidad
-              </a>
+            <nav aria-label="Información del sitio">
+              <ul className="flex flex-col gap-4 text-sm text-neutral-300">
+                {[
+                  ["#servicios", "Servicios"],
+                  ["#metodologia", "Metodología"],
+                  ["#preguntasfrec", "Preguntas frecuentes"],
+                  ["/aviso-de-privacidad", "Aviso de privacidad"],
+                ].map(([href, label]) => (
+                  <li key={href}>
+                    <a
+                      href={href}
+                      className="transition-colors hover:text-accent focus-visible:text-accent focus-visible:outline-none"
+                    >
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </nav>
-          </div>
+          </motion.div>
         </div>
 
         {/* Copyright */}
-        <div className="flex flex-col gap-3 pt-6 text-xs border-t mt-14 text-neutral-500 border-white/10 sm:flex-row sm:items-center sm:justify-between">
+        <motion.div
+          variants={reduceMotion ? undefined : item}
+          className="flex flex-col gap-3 pt-6 text-xs border-t mt-14 text-neutral-400 border-white/10 sm:flex-row sm:items-center sm:justify-between"
+        >
           <p>
             © {new Date().getFullYear()} Horizon Vertex. Todos los derechos
             reservados.
           </p>
 
-          <a
+          <motion.a
             href="#top"
             className="flex items-center gap-2 transition-colors hover:text-accent"
+            whileHover={reduceMotion ? undefined : "hover"}
           >
             Volver al inicio
-            <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
-          </a>
-        </div>
-      </div>
+            <motion.span
+              variants={{ hover: { y: -3 } }}
+              transition={{ type: "spring", stiffness: 400, damping: 20 }}
+              className="inline-flex"
+            >
+              <FontAwesomeIcon icon={faArrowUp} aria-hidden="true" />
+            </motion.span>
+          </motion.a>
+        </motion.div>
+      </motion.div>
     </footer>
   );
 }
