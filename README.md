@@ -1,4 +1,4 @@
-# Horizon Vortex · Landing Page
+# Horizon Vertex · Landing Page
 
 Sitio web institucional de **Horizon Vortex**, consultoría empresarial y tecnológica con base en **Playa del Carmen, Quintana Roo, México**.
 
