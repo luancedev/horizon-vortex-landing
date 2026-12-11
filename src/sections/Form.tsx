@@ -101,7 +101,7 @@ export function Form() {
   return (
     <motion.div layout>
       <AnimatePresence mode="wait">
-        {!sent ? (
+        {sent ? (
           <motion.div
             initial={{
               opacity: shouldReduceMotion ? 1 : 0,
