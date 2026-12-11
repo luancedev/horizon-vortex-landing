@@ -1,7 +1,10 @@
 import { useState, type FormEvent } from "react";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowUpRightDots } from "@fortawesome/free-solid-svg-icons";
+import {
+  faArrowUpRightDots,
+  faExclamation,
+} from "@fortawesome/free-solid-svg-icons";
 import { faCircleCheck } from "@fortawesome/free-regular-svg-icons/faCircleCheck";
 
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
@@ -98,7 +101,7 @@ export function Form() {
   return (
     <motion.div layout>
       <AnimatePresence mode="wait">
-        {sent ? (
+        {!sent ? (
           <motion.div
             initial={{
               opacity: shouldReduceMotion ? 1 : 0,
@@ -127,6 +130,19 @@ export function Form() {
             >
               Enviar otra solicitud
             </button>
+
+            <div className="flex items-center  text-center justify-center pt-5 mt-10 gap-1 border-t border-border/50">
+              <FontAwesomeIcon icon={faExclamation} />
+              Si es urgente
+              <a
+                href="https://wa.me/529841173386"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline transition-colors hover:underline hover:text-accent"
+              >
+                Escribenos por Whatsapp
+              </a>
+            </div>
           </motion.div>
         ) : (
           <motion.div
